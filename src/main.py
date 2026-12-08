@@ -1,16 +1,5 @@
-print("Выберите действие")
-print("1 Рассчитать заказ")
-print("2 Выход")
-
-choice = input("Ваш выбор: ")
-
-match choice:
-    case "1":
-        print("Вы выбрали рассчитать заказ.")
-    case "2":
-        print("Выход из программы.")
-        exit()
-    case _:
-        print("Неверный выбор. Пожалуйста, выберите 1 или 2.")
-
-print("Вы выбрали:", choice)
+from modules import validation
+from modules import calendar
+from modules import duration
+from modules import scheduler
+from modules import booked
