@@ -1,17 +1,23 @@
-#проверяю валидность введенных данных. В проде использовал бы библиотеку pydantic
-class InputValidator:
+class Validator:
 
-    def validate(self, data):
-        pass
+    SCHEMA = {
+        "input": ("now", "calendar", "overlap_factors", "booked", "order"),
+        "calendar": ("week", "lunch"),
+        "order": ("work_minutes", "default_minutes", "wanted_ready_at")
+    }
 
-    def validate_order(self, order):
-        pass
+    @staticmethod
+    def validate(data, schema_name):
+        if not isinstance(data, dict):
+            raise ValueError("Входные данные должны быть JSON-объектом")
 
-    def validate_calendar(self, calendar):
-        pass
+        fields = Validator.SCHEMA.get(schema_name)
 
-    def validate_booked(self, booked):
-        pass
+        if fields is None:
+            raise ValueError(f"Неизвестная схема: {schema_name}")
 
-    def validate_overlap_factors(self, factors):
-        pass
+        for field in fields:
+            if field not in data:
+                raise ValueError(
+                    f"В разделе {schema_name} отсутствует поле {field}"
+                )
