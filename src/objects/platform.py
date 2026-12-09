@@ -1,23 +1,11 @@
 # Объект погрузочной площадки
-from datetime import time
+from modules.booked import Booked
 
 class Platform:
 
-    week: dict
-    lunch: tuple[time, time]
-
-    def __init__(self, week, lunch):
-        self.week = week
-        self.lunch = lunch
+    def __init__(self, booked):
+        self.booked = booked
 
     @staticmethod
     def create_platform(data):
-        lunch = tuple(
-            time.fromisoformat(value)
-            for value in data["lunch"]
-        )
-
-        return Platform(
-            data["week"],
-            lunch
-        )
+        return Platform(Booked.create_booked(data))
